@@ -1,4 +1,6 @@
-﻿namespace IntermediaryTransactionsApp.Dtos.OrderDto
+﻿using IntermediaryTransactionsApp.Db.Models;
+
+namespace IntermediaryTransactionsApp.Dtos.OrderDto
 {
     public class OrdersPublicResponse
     {
@@ -16,5 +18,8 @@
         public DateTime? UpdatedAt { get; set; }
         public UserBasicInfoDto? CustomerUser { get; set; }
         public UserBasicInfoDto CreatedByUser { get; set; }
+
+        public int? CategoryId { get; set; }
+        public virtual Category Category { get; set; }
     }
 }

@@ -100,6 +100,8 @@ namespace IntermediaryTransactionsApp.Commands
             order.SellerReceivedOnSuccess = sellerReceivedOnSuccess;
             order.Updateable = true;
             order.CustomerCanComplain = true;
+            order.CategoryId = _request.CategoryId;
+            order.ProductLink = _request.ProductLink;
 
             return order;
         }

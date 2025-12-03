@@ -21,12 +21,15 @@ namespace IntermediaryTransactionsApp.Config
             var user = builder.EntitySet<GetUserResponse>("Users").EntityType;
             user.HasKey(u => u.Id);
 
-            var adminGetOrders = builder.EntitySet<AdminGetOrderResponse>("AdminViewOrders").EntityType;
+            var adminGetOrders = builder
+                .EntitySet<AdminGetOrderResponse>("AdminViewOrders")
+                .EntityType;
             adminGetOrders.HasKey(o => o.Id);
 
-            var adminGetTransactionHistories = builder.EntitySet<AdminTransactionHistory>("AdminViewTransactions").EntityType;
+            var adminGetTransactionHistories = builder
+                .EntitySet<AdminTransactionHistory>("AdminViewTransactions")
+                .EntityType;
             adminGetOrders.HasKey(o => o.Id);
-
 
             ConfigureOrderEntity(builder);
             ConfigureUserEntity(builder);
@@ -36,7 +39,6 @@ namespace IntermediaryTransactionsApp.Config
 
         private static void ConfigureOrderEntity(ODataConventionModelBuilder builder)
         {
-           
             var orderEntity = builder.EntitySet<OrdersPublicResponse>("Order").EntityType;
 
             orderEntity.HasKey(o => o.Id);
@@ -52,8 +54,7 @@ namespace IntermediaryTransactionsApp.Config
             orderEntity.Property(o => o.CreatedAt);
             orderEntity.Property(o => o.UpdatedAt);
 
-       
-            orderEntity.HasOptional(o => o.CustomerUser); 
+            orderEntity.HasOptional(o => o.CustomerUser);
             orderEntity.HasRequired(o => o.CreatedByUser);
         }
 

@@ -1,3 +1,5 @@
+using IntermediaryTransactionsApp.Db.Models;
+
 namespace IntermediaryTransactionsApp.Dtos.OrderDto
 {
     public class OrderDetailResponse
@@ -20,6 +22,11 @@ namespace IntermediaryTransactionsApp.Dtos.OrderDto
         public string ShareLink { get; set; }
         public UserBasicInfoDto? Customer { get; set; }
         public UserBasicInfoDto CreatedByUser { get; set; }
+
+        public int? CategoryId { get; set; }
+        public virtual Category Category { get; set; }
+
+        public string? ProductLink { get; set; }
     }
 
     public class UserBasicInfoDto
@@ -28,4 +35,4 @@ namespace IntermediaryTransactionsApp.Dtos.OrderDto
         public string Username { get; set; }
         public string Email { get; set; }
     }
-} 
+}

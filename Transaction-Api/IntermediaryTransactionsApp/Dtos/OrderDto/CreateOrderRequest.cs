@@ -24,5 +24,11 @@ namespace IntermediaryTransactionsApp.Dtos.OrderDto
 
         [Required(ErrorMessage = "Vui lòng xác định bên chịu phí.")]
         public bool IsSellerChargeFee { get; set; }
+
+        [Required(ErrorMessage = "Vui lòng chọn danh mục giao dịch.")]
+        public int CategoryId { get; set; }
+
+        [Required(ErrorMessage = "Vui lòng nhập link sản phẩm.")]
+        public string ProductLink { get; set; }
     }
 }

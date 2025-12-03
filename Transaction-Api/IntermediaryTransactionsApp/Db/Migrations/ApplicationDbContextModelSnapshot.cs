@@ -22,6 +22,49 @@ namespace IntermediaryTransactionsApp.Db.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("IntermediaryTransactionsApp.Db.Models.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(MAX)");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<int?>("ParentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SortOrder")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ParentId");
+
+                    b.ToTable("Categories", (string)null);
+                });
+
             modelBuilder.Entity("IntermediaryTransactionsApp.Db.Models.LoginHistory", b =>
                 {
                     b.Property<int>("Id")
@@ -130,6 +173,9 @@ namespace IntermediaryTransactionsApp.Db.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasDefaultValueSql("NEWID()");
 
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Contact")
                         .IsRequired()
                         .HasMaxLength(255)
@@ -185,6 +231,9 @@ namespace IntermediaryTransactionsApp.Db.Migrations
                     b.Property<decimal>("MoneyValue")
                         .HasColumnType("DECIMAL(18,2)");
 
+                    b.Property<string>("ProductLink")
+                        .HasColumnType("NVARCHAR(MAX)");
+
                     b.Property<decimal>("SellerReceivedOnSuccess")
                         .HasColumnType("DECIMAL(18,2)");
 
@@ -212,6 +261,8 @@ namespace IntermediaryTransactionsApp.Db.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
 
                     b.HasIndex("CreatedBy");
 
@@ -380,6 +431,16 @@ namespace IntermediaryTransactionsApp.Db.Migrations
                     b.ToTable("Users", (string)null);
                 });
 
+            modelBuilder.Entity("IntermediaryTransactionsApp.Db.Models.Category", b =>
+                {
+                    b.HasOne("IntermediaryTransactionsApp.Db.Models.Category", "Parent")
+                        .WithMany("Children")
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Parent");
+                });
+
             modelBuilder.Entity("IntermediaryTransactionsApp.Db.Models.LoginHistory", b =>
                 {
                     b.HasOne("IntermediaryTransactionsApp.Db.Models.Users", "User")
@@ -404,6 +465,11 @@ namespace IntermediaryTransactionsApp.Db.Migrations
 
             modelBuilder.Entity("IntermediaryTransactionsApp.Db.Models.Order", b =>
                 {
+                    b.HasOne("IntermediaryTransactionsApp.Db.Models.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("IntermediaryTransactionsApp.Db.Models.Users", "CreatedByUser")
                         .WithMany()
                         .HasForeignKey("CreatedBy")
@@ -420,6 +486,8 @@ namespace IntermediaryTransactionsApp.Db.Migrations
                         .HasForeignKey("StatusId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Category");
 
                     b.Navigation("CreatedByUser");
 
@@ -448,6 +516,11 @@ namespace IntermediaryTransactionsApp.Db.Migrations
                         .IsRequired();
 
                     b.Navigation("Role");
+                });
+
+            modelBuilder.Entity("IntermediaryTransactionsApp.Db.Models.Category", b =>
+                {
+                    b.Navigation("Children");
                 });
 
             modelBuilder.Entity("IntermediaryTransactionsApp.Db.Models.Role", b =>
